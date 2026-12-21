@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ParkSense | Project Portfolio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#0b122b;color:#fff;line-height:1.6}
+a{color:#22d3ee}header{padding:70px 20px;text-align:center;background:linear-gradient(135deg,#0b122b,#1e1b4b)}
+h1{font-size:56px;margin:0}h2{color:#22d3ee;margin-top:0}.tag{color:#cbd5e1;font-size:20px}
+.btn{display:inline-block;margin:8px;padding:12px 22px;border-radius:30px;background:#22d3ee;color:#0b122b;font-weight:bold;text-decoration:none}
+.btn.alt{background:#f472b6}section{max-width:1000px;margin:auto;padding:36px 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#1f2a52;border:2px solid #22d3ee;border-radius:16px;padding:20px}.card h3{margin-top:0;color:#fbbf24}
+.stat{font-size:40px;font-weight:bold;color:#34d399}img{max-width:100%;border-radius:12px;background:#fff}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #334;padding:8px;text-align:left}
+.slot{padding:26px 8px;border-radius:12px;text-align:center;font-weight:bold;color:#0b122b;background:#94a3b8}
+footer{text-align:center;padding:30px;color:#cbd5e1}
+</style></head><body>
+<header><h1>ParkSense</h1><p class="tag">IoT Smart Parking: Book. Pay. Park.</p>
+<a class="btn" href="https://abdulhadimecha1.pythonanywhere.com" target="_blank">Open Live Website</a>
+<a class="btn alt" href="https://github.com/abdulhadimechtro/ParkSense1" target="_blank">GitHub Repository</a></header>
+
+<section><h2>About the Project</h2>
+<p>ParkSense is a four-slot smart parking prototype. An ESP32 reads four ultrasonic sensors, shows the status on an OLED display and moves a servo gate. A Flask website lets drivers see free slots, book one and pay online. After a verified payment, the gate opens by itself.</p></section>
+
+<section><h2>Key Numbers</h2><div class="grid">
+<div class="card"><div class="stat">4</div>parking slots</div>
+<div class="card"><div class="stat">5 in</div>sensor detection range</div>
+<div class="card"><div class="stat">2 s</div>debounce before a slot changes</div>
+<div class="card"><div class="stat">PKR 4,000</div>total project cost</div></div></section>
+
+<section><h2>Features</h2><div class="grid">
+<div class="card"><h3>Live slot status</h3>Sensors update the website and the OLED.</div>
+<div class="card"><h3>Online booking</h3>Choose a slot and hours, pay PKR 60 per hour.</div>
+<div class="card"><h3>Payment process</h3>Simulated Easypaisa and JazzCash with a signature check.</div>
+<div class="card"><h3>Automatic gate</h3>The servo opens after a verified payment.</div>
+<div class="card"><h3>Admin dashboard</h3>Revenue, bookings, payments and sensor log.</div>
+<div class="card"><h3>Auto release</h3>The slot is freed after the car leaves.</div></div></section>
+
+<section><h2>Live Slot Status</h2><div class="grid" id="slots"><div class="slot">Loading...</div></div>
+<p><a href="https://abdulhadimecha1.pythonanywhere.com/model" target="_blank">See the live model on the website</a></p></section>
+
+<section><h2>Hardware</h2><table>
+<tr><th>Part</th><th>Use</th></tr>
+<tr><td>ESP32</td><td>Controller with Wi-Fi</td></tr>
+<tr><td>4 x HC-SR04</td><td>Detect a car in each slot (echo through voltage dividers)</td></tr>
+<tr><td>OLED display</td><td>Shows slot status (SDA 21, SCL 22)</td></tr>
+<tr><td>Servo</td><td>Gate (GPIO 23)</td></tr></table>
+<h3>Wiring</h3><img src="img/wiring.png" alt="Wiring diagram">
+</section>
+
+<section><h2>Our Model and Demo</h2>
+<p>Add photos of the cardboard model here, and a demo video from YouTube.</p>
+<!-- <iframe width="100%" height="450" src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe> -->
+</section>
+
+<section><h2>Team</h2><div class="grid">
+<div class="card"><h3>Abdul Hadi</h3>2600775, Team Lead<br>Website, database, payment, ESP32 link</div>
+<div class="card"><h3>Ahsan Qayoom</h3>2600781<br>Hardware and wiring</div>
+<div class="card"><h3>M. Umar Aziz</h3>2600784<br>Hardware, power and testing</div></div>
+<p>BE Mechatronics, Air University, Islamabad. Supervisor: Dr. Umer Farooq.</p></section>
+
+<footer>ParkSense &copy; 2026 | <a href="https://abdulhadimecha1.pythonanywhere.com">Website</a> | <a href="https://github.com/abdulhadimechtro/ParkSense1">GitHub</a></footer>
+<script>
+fetch('https://abdulhadimecha1.pythonanywhere.com/api/slots').then(r=>r.json()).then(d=>{
+ if(d.slots)d=d.slots;let h='';
+ d.forEach((s,i)=>{const r=String(s.status||s.state||(s.occupied?'occupied':'free')).toLowerCase();
+  let c='#34d399',t='FREE';
+  if(/occ|busy|taken/.test(r)){c='#f87171';t='OCCUPIED'}else if(/hold|book|reserv|paid/.test(r)){c='#fbbf24';t='BOOKED'}
+  h+='<div class="slot" style="background:'+c+'">'+(s.name||s.id||'A'+(i+1))+'<br>'+t+'</div>'});
+ document.getElementById('slots').innerHTML=h}).catch(()=>{document.getElementById('slots').innerHTML='<div class="slot">Open the live website to see slots</div>'});
+</script></body></html>
